@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+data/*
+!data/cache/
+data/cache/*
+!data/cache/.gitkeep
+!data/splits/
+submission/
+*.mp4
+.DS_Store
+/train/
+/test/
