@@ -8,7 +8,7 @@ Read first: this file, then your member file, then `docs/PUSL3123_Assessment_Bri
 
 ## Two phases
 **Code phase (now): `member1.md` to `member4.md`.** Run from start to finish without stopping.
-- Do not ask the member questions or wait for approval between steps. If something is unclear, take the safest option that follows the brief and this file, and record it in the handover note.
+- Do not ask the member questions or wait for approval between steps. The only exception is the Git name, email and sign-in check at the very start. If something is unclear, take the safest option that follows the brief and this file, and record it in the handover note.
 - If a check fails, find the cause, fix it and run it again. Never weaken a check, skip a test or invent a number to get past it.
 - Stop early only if the work truly cannot continue (for example, the dataset is missing, or an earlier part is incomplete). Say exactly what is needed.
 - **Long training:** run it in the background with output going to a log file, and check the log until it finishes. A normal command may time out. Do not end the session's work while training is still running.
@@ -23,6 +23,57 @@ Read first: this file, then your member file, then `docs/PUSL3123_Assessment_Bri
 4. Code must be readable: clear names, short functions, comments that explain *why*. Cite any code copied from an outside source in a comment.
 5. Do not delete failed experiments. Keep their run folders. The brief says attempts can earn credit.
 6. The brief says members must be able to explain anything submitted. `report_phase.md` covers this after the code is finished.
+
+## Git: Claude does all of it
+Members 1, 2 and 3 have never used Git. Run every Git command yourself, explain in plain words, and never tell them to "just rebase" or similar.
+
+Repository: `https://github.com/Sithum-Prabasha/AI-ML-Phase2`
+
+The project is in the `fer-project` folder inside the repository. Always work from `fer-project`, where this file is. Git commands work from there too.
+
+| Branch | Purpose |
+|---|---|
+| `main` | Project setup now, finished project at the end. Never commit here. |
+| `dev` | Finished work from each member. Never commit here directly. |
+| `member1-data-pipeline` | Member 1 |
+| `member2-baseline-cnn` | Member 2 |
+| `member3-ablation` | Member 3 |
+| `member4-final-app` | Member 4 (Sithum) |
+
+### Start (before Step 1 of the member file)
+Do this first, while the member is still at the computer.
+1. Check `git config user.name` and `git config user.email`. If either is empty, ask the member for their name and **the email of their own GitHub account**, and set them for this repository only. Never use another member's name or email: the history is evidence of who did what.
+2. Run `git status`. If there are uncommitted changes you did not make, stop and explain them.
+3. `git fetch origin`, `git checkout dev`, `git pull --ff-only`.
+4. Run `python -m scripts.check_setup --stage N`. If the previous member's files are missing, their pull request has not been merged into `dev` yet. Stop and tell the member to ask Sithum to merge it.
+5. Create the member's branch from `dev`: `git checkout -b BRANCH`. If it already exists, switch to it and continue from where it stopped.
+6. `git push -u origin BRANCH` straight away. A GitHub sign-in window may open: ask the member to sign in with their own account. If access is denied, they must accept Sithum's collaborator invitation in their email.
+7. Tell the member: "Setup is done. You can leave me running now."
+
+### Commits
+- Commit after each finished piece of work, using the list below. That gives 5 to 10 commits per member. Each commit must be real, working progress. Never make empty commits or split one change into pieces to raise the number.
+- **Message: one short line only**, such as `Add train and validation split`. No description or body. No `Co-Authored-By` line, no "Generated with" line. AI use is declared in `docs/AI_USE_LOG.md` instead, so that file must be complete.
+- Before each commit, check `git status` and add only the files that belong to that step. Never add the dataset, `data/cache/*.npz`, `.venv`, or any file over 50 MB.
+- Push after every commit. If a push fails because of the internet, keep working and push again later.
+
+| Member | Commits, in order |
+|---|---|
+| 1 | data audit; train and validation split; normalisation and transforms; dataset and loaders; class weights and augmentation figure; data tests; AI log and handover note |
+| 2 | CNN model; metrics; plots; training engine; training command; baseline results and figures; model tests; AI log and handover note |
+| 3 | experiment definitions and test; ablation runner; results for e1; e2; e3; e4; comparison tables and figures; AI log and handover note |
+| 4 | extra experiment definitions; e5 and e6 results; combined model results; final model choice; test results; webcam app; webcam tests; README; packaging script; AI log and handover note |
+
+### Finish
+1. Check that everything is committed and pushed: `git status` is clean and `git log origin/BRANCH..HEAD` is empty.
+2. Print the member's pull request link, ready to click:
+   - Member 1: https://github.com/Sithum-Prabasha/AI-ML-Phase2/compare/dev...member1-data-pipeline?expand=1
+   - Member 2: https://github.com/Sithum-Prabasha/AI-ML-Phase2/compare/dev...member2-baseline-cnn?expand=1
+   - Member 3: https://github.com/Sithum-Prabasha/AI-ML-Phase2/compare/dev...member3-ablation?expand=1
+   - Member 4: https://github.com/Sithum-Prabasha/AI-ML-Phase2/compare/dev...member4-final-app?expand=1
+3. Tell them: "Open this link, check that it says **base: dev**, click the green **Create pull request** button, then message Sithum." Do not merge it yourself.
+
+### Never do these
+Force push, `git reset --hard`, rebase, amend a pushed commit, delete a branch, or push to `main` or `dev`. If there is a merge conflict, stop, explain it simply, and tell the member to contact Sithum.
 
 ## Rules that protect the results
 - **Test set**: `test` is for final scoring only. Never use it for training, early stopping, choosing settings or picking a model. Only member 4 loads it, in one step.
@@ -76,4 +127,4 @@ Word budget (3,000 maximum): introduction 150, dataset 450, baseline 650, ablati
 1. `python -m pytest -q` passes, and `python -m scripts.check_setup --stage N+1` reports ready.
 2. Add a row to `docs/AI_USE_LOG.md` that says truthfully what AI did. Leave the member's own column as "to be completed by member". Do not fill in `docs/CONTRIBUTIONS.md`: each member does that in the report phase.
 3. Write `docs/handover_N.md` (under one page): what was done, key numbers, decisions made without asking, problems, and observations useful for the report.
-4. Remind the member how to hand over (`PLAN.md`, "Handing over").
+4. Follow "Git: Finish" above and give the member their pull request link.

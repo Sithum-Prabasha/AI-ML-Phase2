@@ -19,14 +19,14 @@ VAL_FRACTION = 0.15
 
 def find_dataset_dir() -> Path:
     """Return the folder that contains train/ and test/."""
-    candidates = [ROOT / "data", ROOT.parent]
+    candidates = [ROOT / "data", ROOT, ROOT.parent]
     if os.environ.get("FER_DATA_DIR"):
         candidates.insert(0, Path(os.environ["FER_DATA_DIR"]))
     for folder in candidates:
         if (folder / "train").is_dir() and (folder / "test").is_dir():
             return folder
     raise FileNotFoundError(
-        "No train/ and test/ folders found. Put them in data/, or set FER_DATA_DIR."
+        "No train/ and test/ folders found. Put them in the project folder or data/, or set FER_DATA_DIR."
     )
 
 

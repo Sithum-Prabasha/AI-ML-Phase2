@@ -7,6 +7,8 @@
 
 ---
 ## Instructions for Claude Code
+**Git first:** read `CLAUDE.md` and do "Git: Start" before anything else. Then commit and push after each finished piece of work, as listed there.
+
 Read `CLAUDE.md`, `docs/handover_1.md`, then pages 9 to 14 of the brief in `docs/`.
 
 ### Step 1: Check the setup
@@ -46,4 +48,4 @@ Create `results/figures/baseline_curves.png` and `results/figures/baseline_confu
 Write `tests/test_model.py`: parameter count, output shape for 2, 3 and 4 blocks, batch norm and dropout appear only when switched on, metrics are right on a small hand-made example, and a saved run loads and gives the same predictions.
 
 ### Step 7: Finish
-Follow "End of every member's code part" in `CLAUDE.md`, with N = 2. Then tell the member: "Your part is finished. Hand the project to Member 3."
+Follow "End of every member's code part" in `CLAUDE.md`, with N = 2. Then tell the member: "Your part is finished. Open the link, create the pull request, and message Sithum."

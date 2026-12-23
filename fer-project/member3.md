@@ -7,6 +7,8 @@
 
 ---
 ## Instructions for Claude Code
+**Git first:** read `CLAUDE.md` and do "Git: Start" before anything else. Then commit and push after each finished piece of work, as listed there.
+
 Read `CLAUDE.md`, `docs/handover_1.md`, `docs/handover_2.md`, then pages 9 to 14 of the brief in `docs/`.
 
 ### Step 1: Check the setup
@@ -46,4 +48,4 @@ It must include any later run automatically, because Member 4 adds more.
 One seed per run means small differences can be luck. Validation has 4,037 images, so accuracy has a margin of roughly 1.5 percentage points either way. Do not call a smaller difference a real improvement.
 
 ### Step 5: Finish
-Follow "End of every member's code part" in `CLAUDE.md`, with N = 3. The handover note must recommend which strategies to combine. Then tell the member: "Your part is finished. Hand the project to Sithum."
+Follow "End of every member's code part" in `CLAUDE.md`, with N = 3. The handover note must recommend which strategies to combine. Then tell the member: "Your part is finished. Open the link, create the pull request, and message Sithum."

@@ -23,23 +23,31 @@
 If someone is late, the next person moves by the same amount. Do not skip checks to catch up.
 
 ## How to do your part
-1. Get the latest project folder from the person before you. Put it somewhere simple like `C:\fer-project`, **not inside OneDrive**.
-2. Open a terminal in the folder and run the setup commands in `README.md`.
-3. Start Claude Code in that folder by typing `claude`.
-4. Type: `Read member1.md and complete all of it without stopping to ask me questions` (use your own number).
-5. Leave it running, but look back now and then: Claude Code may ask permission to run a command. Keep the laptop plugged in with sleep turned off.
-6. When it finishes, read the summary and hand over the project.
-7. **After all code is done**, do your part of `report_phase.md`. You must be able to explain your part.
+You do not need to know Git. Claude Code does it for you.
 
-## Handing over
-**We use a private GitHub repository.** `main` holds the setup and later the finished project. Everyone works on `dev`, one person at a time. Commit from your own GitHub account, because the history shows who did what.
-- First time: `git clone REPO_URL`, `cd` into the folder, then `git checkout dev`
-- **Get the dataset:** `fer2013.npz` (79 MB) is not on GitHub. Sithum shares it once by Google Drive. Put it in `data/cache/`.
-- Start: `git checkout dev` and `git pull`
-- Finish: `git add -A`, `git commit -m "Member 1: data pipeline"`, `git push`
-- At the very end, Sithum merges `dev` into `main`.
+**Once only:**
+1. Install [Git](https://git-scm.com/downloads), [Python 3.10 or newer](https://www.python.org/downloads/) and Claude Code. Make a GitHub account if you do not have one.
+2. Accept Sithum's GitHub invitation in your email.
 
-**Alternative: ZIP.** Delete `.venv`, zip the folder, send it. Only one person edits at a time.
+**When it is your turn** (Sithum will tell you):
+1. Open a terminal and run this. Do not put the project inside OneDrive.
+   ```
+   git clone -b dev https://github.com/Sithum-Prabasha/AI-ML-Phase2.git C:\ai-ml-phase2
+   cd C:\ai-ml-phase2\fer-project
+   ```
+2. Put `fer2013.npz` (Sithum shares it by Google Drive) in the `data\cache` folder.
+3. Run the setup commands in `README.md`.
+4. Type `claude`, then: `Read member1.md and complete all of it without stopping to ask me questions` (use your own number).
+5. Stay for the first few minutes. It may ask for your name and email, and a GitHub sign-in window may open. Use **your own** account.
+6. Then leave it running, but look back now and then in case it asks permission to run a command. Keep the laptop plugged in with sleep turned off.
+7. At the end it gives you a link. Open it, check that it says **base: dev**, click **Create pull request**, and message Sithum.
+8. **After all code is done**, do your part of `report_phase.md`. You must be able to explain your part.
+
+## Sithum: after each member
+1. Open the pull request. Check that it goes into `dev` and that the member's handover note is there.
+2. Click **Merge pull request** (choose "Create a merge commit", not "Squash", so every commit stays visible).
+3. Tell the next member to start. **They must not start before the merge**, or they will not have the previous work.
+4. At the very end, open a pull request from `dev` into `main` and merge it.
 
 ## Video (all four take part, 4 to 5 minutes)
 

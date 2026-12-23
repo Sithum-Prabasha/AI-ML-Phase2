@@ -7,6 +7,8 @@
 
 ---
 ## Instructions for Claude Code
+**Git first:** read `CLAUDE.md` and do "Git: Start" before anything else. Then commit and push after each finished piece of work, as listed there.
+
 Read `CLAUDE.md`, all three handover notes, then pages 9 to 14 of the brief in `docs/`. Complete Parts A, B and C in order.
 
 ## Part A: Final model

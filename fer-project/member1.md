@@ -7,6 +7,8 @@
 
 ---
 ## Instructions for Claude Code
+**Git first:** read `CLAUDE.md` and do "Git: Start" before anything else. Then commit and push after each finished piece of work, as listed there.
+
 Read `CLAUDE.md` first, then pages 9 to 14 of the brief in `docs/`. Create `fer/data.py` using the names in the code contract.
 
 ### Step 1: Check the setup
@@ -47,4 +49,4 @@ Save `results/figures/augmentation_examples.png`: a few faces, each beside sever
 Write `tests/test_data.py`. Test: split sizes, no shared hashes across the three sets, batch shape `(64, 1, 48, 48)` and dtype, normalised training data has mean near 0 and standard deviation near 1, validation output is identical on two reads, class weights are largest for Disgust.
 
 ### Step 6: Finish
-Follow "End of every member's code part" in `CLAUDE.md`, with N = 1. Then tell the member: "Your part is finished. Hand the project to Member 2."
+Follow "End of every member's code part" in `CLAUDE.md`, with N = 1. Then tell the member: "Your part is finished. Open the link, create the pull request, and message Sithum."
